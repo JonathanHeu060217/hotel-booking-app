@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutra — Member Dashboard</title>
+  <link rel="stylesheet" href="css/member.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+<!-- ===== AUTH SCREEN ===== -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>🌿 Nutra</h1>
+      <p>Your personal nutrition & wellness tracker</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" onclick="switchTab('register')">Sign Up</button>
+    </div>
+    <div id="authError" class="auth-error"></div>
+
+    <!-- Login -->
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label class="form-label">Username or Email</label>
+        <input class="form-input" type="text" id="loginInput" placeholder="username or email" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button class="btn-auth" type="submit">Sign In →</button>
+      <div class="auth-link">Don't have an account? <a onclick="switchTab('register')">Sign up free</a></div>
+    </form>
+
+    <!-- Register -->
+    <form id="registerForm" style="display:none" onsubmit="doRegister(event)">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" type="text" id="regName" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" type="text" id="regUser" placeholder="Pick a username" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="regEmail" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password (min 6 chars)</label>
+        <input class="form-input" type="password" id="regPass" placeholder="••••••••" required autocomplete="new-password">
+      </div>
+      <button class="btn-auth" type="submit">Create Account →</button>
+      <div class="auth-link">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="memberApp" style="display:none">
+  <header class="app-header">
+    <div class="header-logo">🌿 Nutra</div>
+    <div class="header-right">
+      <span class="header-name" id="headerName">Member</span>
+      <span class="tier-chip" id="headerTier">basic</span>
+      <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="home" onclick="switchPage('home')">🏠 Overview</button>
+    <button class="nav-tab" data-tab="nutrition" onclick="switchPage('nutrition')">📊 Nutrition Log</button>
+    <button class="nav-tab" data-tab="leaderboard" onclick="switchPage('leaderboard')">🏆 Leaderboard</button>
+    <button class="nav-tab" data-tab="premium" onclick="switchPage('premium')">⭐ Premium</button>
+    <button class="nav-tab" data-tab="profile" onclick="switchPage('profile')">👤 Profile</button>
+  </nav>
+
+  <div class="page-content">
+
+    <!-- ===== HOME PAGE ===== -->
+    <div class="page active" id="pageHome">
+      <!-- Profile header -->
+      <div class="profile-card" id="profileCard">
+        <div class="profile-top">
+          <div class="profile-avatar" id="profileAvatar">?</div>
+          <div>
+            <div class="profile-name" id="profileName">Loading...</div>
+            <div class="profile-email" id="profileEmail">...</div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="profile-stat"><div class="profile-stat-val" id="pStreak">0</div><div class="profile-stat-lbl">Day Streak 🔥</div></div>
+          <div class="profile-stat"><div class="profile-stat-val" id="pTotal">0</div><div class="profile-stat-lbl">Total Check-ins</div></div>
+          <div class="profile-stat"><div class="profile-stat-val" id="pPoints">0</div><div class="profile-stat-lbl">Points ⭐</div></div>
+        </div>
+      </div>
+
+      <!-- Check-in -->
+      <div class="checkin-card">
+        <div class="checkin-streak" id="streakNumber">0</div>
+        <div class="checkin-label">Day Streak — Check in daily to unlock rewards!</div>
+        <div class="streak-dots" id="streakDots"></div>
+        <button class="btn-checkin" id="checkinBtn" onclick="doCheckIn()">✅ Check In Today</button>
+        <div id="checkinMsg" style="margin-top:12px;font-size:0.85rem;color:var(--text-muted)"></div>
+      </div>
+
+      <!-- Tier progress -->
+      <div class="tier-progress-card">
+        <div class="tier-row">
+          <div class="tier-info">
+            <div class="tier-icon" id="tierIcon">🌱</div>
+            <div>
+              <div class="tier-name" id="tierName">Basic Member</div>
+              <div class="tier-desc" id="tierDesc">Check in 7 days in a row to unlock Member tier!</div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="tierProgress" style="width:0%"></div>
+        </div>
+        <div class="tier-milestones">
+          <span>Basic (0)</span>
+          <span>Member (7 days)</span>
+          <span>Premium (15 days)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== NUTRITION PAGE ===== -->
+    <div class="page" id="pageNutrition">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h2>📊 Nutrition Log</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="date" class="form-input" id="logDate" style="padding:8px;max-width:160px" onchange="loadNutritionLog()">
+          <span id="dateNavBtns">
+            <button onclick="changeLogDate(-1)" style="background:var(--surface2);border:none;padding:8px 12px;border-radius:6px;cursor:pointer">‹</button>
+            <button onclick="changeLogDate(1)" style="background:var(--surface2);border:none;padding:8px 12px;border-radius:6px;cursor:pointer">›</button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Calorie ring & summary -->
+      <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:24px">
+        <div class="calorie-ring-wrap">
+          <div class="progress-ring-wrap">
+            <svg width="160" height="160" style="transform:rotate(-90deg)">
+              <circle cx="80" cy="80" r="66" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+              <circle cx="80" cy="80" r="66" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round"
+                id="calorieRing" stroke-dasharray="0 415"/>
+            </svg>
+            <div class="progress-ring-label">
+              <div class="progress-ring-cal" id="ringCalories">0</div>
+              <div class="progress-ring-goal" id="ringGoal">/ 2000 kcal</div>
+            </div>
+          </div>
+        </div>
+        <div class="calorie-summary" style="flex:1;min-width:200px">
+          <div class="cal-stat"><div class="cal-stat-val cal" id="sumCal">0</div><div class="cal-stat-lbl">🔥 Calories</div></div>
+          <div class="cal-stat"><div class="cal-stat-val prot" id="sumProt">0g</div><div class="cal-stat-lbl">💪 Protein</div></div>
+          <div class="cal-stat"><div class="cal-stat-val carbs" id="sumCarbs">0g</div><div class="cal-stat-lbl">🌾 Carbs</div></div>
+          <div class="cal-stat"><div class="cal-stat-val fat" id="sumFat">0g</div><div class="cal-stat-lbl">🥑 Fat</div></div>
+        </div>
+      </div>
+
+      <!-- Add food form -->
+      <div class="add-nutrition-card">
+        <h3>+ Log Food</h3>
+        <div class="nutrition-form-grid">
+          <div class="form-group full">
+            <label class="form-label">Food Name *</label>
+            <input class="form-input" type="text" id="logFoodName" placeholder="e.g. Grilled chicken breast">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Meal Type</label>
+            <select class="form-input" id="logMealType">
+              <option value="breakfast">🌅 Breakfast</option>
+              <option value="lunch" selected>☀️ Lunch</option>
+              <option value="dinner">🌙 Dinner</option>
+              <option value="snack">🍿 Snack</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Quantity</label>
+            <input class="form-input" type="number" id="logQty" value="1" step="0.5" min="0.1">
+          </div>
+          <div class="form-group"><label class="form-label">Calories (kcal)</label><input class="form-input" type="number" id="logCal" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Protein (g)</label><input class="form-input" type="number" id="logProt" step="0.1" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Carbs (g)</label><input class="form-input" type="number" id="logCarbs" step="0.1" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Fat (g)</label><input class="form-input" type="number" id="logFat" step="0.1" placeholder="0"></div>
+          <div class="form-group"><label class="form-label">Fiber (g)</label><input class="form-input" type="number" id="logFiber" step="0.1" placeholder="0"></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn-ai-log" onclick="aiAutoFillLog()">🤖 AI Fill</button>
+          <button class="btn-add-log" onclick="addNutritionLog()">+ Add Entry</button>
+        </div>
+      </div>
+
+      <!-- Log entries by meal -->
+      <div id="logEntriesContainer"></div>
+    </div>
+
+    <!-- ===== LEADERBOARD PAGE ===== -->
+    <div class="page" id="pageLeaderboard">
+      <h2 style="margin-bottom:20px">🏆 Streak Leaderboard</h2>
+      <div class="leaderboard" id="leaderboardList"></div>
+    </div>
+
+    <!-- ===== PREMIUM PAGE ===== -->
+    <div class="page" id="pagePremium">
+      <div class="premium-banner" id="premiumBanner">
+        <h2>⭐ Premium Features</h2>
+        <p>Reach a 15-day check-in streak to unlock Premium membership!</p>
+        <div id="premiumContent"></div>
+      </div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="feature-icon">📥</span><span>Download weekly nutrition report as Excel (Premium)</span></div>
+        <div class="feature-item"><span class="feature-icon">📊</span><span>Weekly nutrition history chart (Member+)</span></div>
+        <div class="feature-item"><span class="feature-icon">🔥</span><span>Streak leaderboard ranking (All)</span></div>
+        <div class="feature-item"><span class="feature-icon">🤖</span><span>AI nutrition auto-fill (All)</span></div>
+        <div class="feature-item"><span class="feature-icon">🎯</span><span>Daily calorie goal tracking (All)</span></div>
+      </div>
+    </div>
+
+    <!-- ===== PROFILE PAGE ===== -->
+    <div class="page" id="pageProfile">
+      <h2 style="margin-bottom:20px">👤 My Profile</h2>
+      <div style="background:var(--surface);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)">
+        <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" type="text" id="editName"></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" id="editPhone" placeholder="+60 12 345 6789"></div>
+        <div class="form-group"><label class="form-label">Daily Calorie Goal (kcal)</label><input class="form-input" type="number" id="editCalGoal" placeholder="2000" min="500" max="5000"></div>
+        <button class="btn-auth" style="margin-top:8px" onclick="updateProfile()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Checkin celebration modal -->
+<div class="modal-overlay" id="checkinModal">
+  <div class="modal">
+    <div class="modal-body" style="text-align:center;padding:32px">
+      <div style="font-size:3.5rem;margin-bottom:12px">🎉</div>
+      <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:8px" id="checkinModalTitle">Checked In!</h2>
+      <p id="checkinModalMsg" style="color:var(--text-muted);margin-bottom:20px"></p>
+      <div id="checkinModalBadge" style="margin-bottom:20px"></div>
+      <button class="btn-auth" onclick="document.getElementById('checkinModal').classList.remove('open')">Awesome! ✨</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/member.js"></script>
+</body>
+</html>

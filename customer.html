@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Nutra — Smart Menu</title>
+  <link rel="stylesheet" href="css/customer.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">Nutra<span>.</span></div>
+    <div id="tableBadge" class="table-badge" style="display:none">Table T01</div>
+    <div class="header-actions">
+      <button class="btn-icon" id="memberBtn" title="Member Login" onclick="window.open('member_dashboard.html','_blank')">👤</button>
+      <button class="btn-icon cart-badge" id="cartBtn" title="Cart">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Search & Filter -->
+<div class="search-bar">
+  <div class="search-bar-inner">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search dishes, ingredients..." oninput="onSearch()">
+      </div>
+      <div class="calorie-input-wrap">
+        <input type="number" id="calorieInput" placeholder="Kcal target" min="50" max="2000">
+        <button class="btn-sm" onclick="searchByCalorie()">Find</button>
+        <button class="btn-sm btn-clear" onclick="clearCalorie()">✕</button>
+      </div>
+    </div>
+    <div class="filter-chips">
+      <button class="chip active" data-filter="" onclick="setFilter(this, '')">All</button>
+      <button class="chip" data-filter="low_calorie" onclick="setFilter(this, 'low_calorie')">🥬 Low Cal</button>
+      <button class="chip" data-filter="high_protein" onclick="setFilter(this, 'high_protein')">💪 High Protein</button>
+      <button class="chip" data-filter="post_workout" onclick="setFilter(this, 'post_workout')">🏋️ Post-Workout</button>
+      <button class="chip" data-filter="vegan" onclick="setFilter(this, 'vegan')">🌱 Vegan</button>
+      <button class="chip" data-filter="vegetarian" onclick="setFilter(this, 'vegetarian')">🥦 Vegetarian</button>
+      <button class="chip" data-filter="gluten_free" onclick="setFilter(this, 'gluten_free')">✨ Gluten Free</button>
+      <button class="chip" data-filter="keto" onclick="setFilter(this, 'keto')">⚡ Keto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category Tabs -->
+<div class="category-tabs">
+  <div class="category-tabs-inner" id="categoryTabs"></div>
+</div>
+
+<!-- Main Content -->
+<main class="main">
+  <div id="menuGrid" class="menu-grid"></div>
+</main>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="btn-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-totals">
+      <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">RM 0.00</span></div>
+      <div class="cart-total-row"><span>Tax (10%)</span><span id="cartTax">RM 0.00</span></div>
+      <div class="cart-total-row grand"><span>Total</span><span id="cartTotal">RM 0.00</span></div>
+    </div>
+    <button class="btn-order" onclick="openOrderModal()">Place Order</button>
+  </div>
+</div>
+
+<!-- Item Detail Modal -->
+<div class="modal-overlay" id="itemModal" onclick="closeItemModal(event)">
+  <div class="item-modal" id="itemModalContent">
+    <div class="modal-img" id="modalImg">🍽️</div>
+    <div class="modal-body">
+      <div class="diet-tags" id="modalDietTags"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-price" id="modalPrice"></div>
+
+      <!-- Nutrition -->
+      <div class="nutrition-section">
+        <div class="nutrition-title">📊 Nutrition Per Serving</div>
+        <div class="nutrition-grid">
+          <div class="nutr-item"><div class="nutr-value" id="nCal">—</div><div class="nutr-label">Calories</div></div>
+          <div class="nutr-item"><div class="nutr-value" id="nProt">—</div><div class="nutr-label">Protein</div></div>
+          <div class="nutr-item"><div class="nutr-value" id="nCarbs">—</div><div class="nutr-label">Carbs</div></div>
+          <div class="nutr-item"><div class="nutr-value" id="nFat">—</div><div class="nutr-label">Fat</div></div>
+          <div class="nutr-item"><div class="nutr-value" id="nFiber">—</div><div class="nutr-label">Fiber</div></div>
+          <div class="nutr-item"><div class="nutr-value" id="nSugar">—</div><div class="nutr-label">Sugar</div></div>
+        </div>
+        <div class="nutr-bar-wrap" id="nutrBars"></div>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="addons-section" id="addonsSection">
+        <div class="section-title">⊕ Add-ons</div>
+        <div class="addon-list" id="addonList"></div>
+      </div>
+
+      <!-- Special Request -->
+      <div class="section-title" style="margin-bottom:6px">📝 Special Request</div>
+      <textarea class="special-request" id="specialRequest" placeholder="Allergy info, less spicy, no onions..."></textarea>
+
+      <!-- Qty & Add -->
+      <div class="modal-add-row">
+        <div class="modal-qty">
+          <button class="modal-qty-btn" onclick="changeModalQty(-1)">−</button>
+          <span class="modal-qty-val" id="modalQty">1</span>
+          <button class="modal-qty-btn" onclick="changeModalQty(1)">+</button>
+        </div>
+        <button class="btn-add-modal" onclick="addCurrentToCart()">Add to Cart — <span id="modalTotalPrice">RM 0.00</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Confirm Modal -->
+<div class="modal-overlay center" id="orderModal" onclick="closeOrderModal(event)">
+  <div class="order-modal">
+    <h3>🍽️ Confirm Your Order</h3>
+    <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input class="form-input" type="text" id="customerName" placeholder="Enter your name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Table Number</label>
+      <input class="form-input" type="text" id="tableNumberInput" placeholder="e.g. T01" readonly>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Order Notes (optional)</label>
+      <input class="form-input" type="text" id="orderNotes" placeholder="Any special instructions...">
+    </div>
+    <div class="btn-group">
+      <button class="btn-cancel" onclick="closeOrderModal()">Back</button>
+      <button class="btn-confirm" onclick="submitOrder()">Confirm Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay center" id="successModal">
+  <div class="order-modal success-screen">
+    <div class="success-icon">✅</div>
+    <h2 class="success-title">Order Placed!</h2>
+    <p class="success-msg">Your order has been sent to the kitchen. We'll have it ready soon!</p>
+    <div class="order-number-display">
+      <div style="font-size:0.8rem;color:#64748b;margin-bottom:4px">Order Number</div>
+      <span id="successOrderNum">ORD-XXXX</span>
+    </div>
+    <button class="btn-order" onclick="closeSuccess()">Continue Ordering</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Bottom nav -->
+<nav class="bottom-nav">
+  <button class="bottom-nav-item active" onclick="scrollToTop()"><span class="icon">🏠</span>Menu</button>
+  <button class="bottom-nav-item" onclick="openCart()"><span class="icon">🛒</span>Cart</button>
+  <button class="bottom-nav-item" onclick="window.open('member_dashboard.html','_blank')"><span class="icon">👤</span>Member</button>
+</nav>
+
+<script src="js/customer.js"></script>
+</body>
+</html>

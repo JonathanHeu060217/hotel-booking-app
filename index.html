@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutra — QR Smart Restaurant System</title>
+  <style>
+    :root { --green: #22c55e; --dark: #0f172a; --bg: #f8fafc; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--dark); min-height: 100vh; }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 80px 24px 60px; text-align: center; }
+    .logo { font-size: 2.5rem; font-weight: 900; color: var(--green); margin-bottom: 8px; }
+    .tagline { font-size: 1rem; color: #94a3b8; margin-bottom: 40px; }
+    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 12px; line-height: 1.2; }
+    .hero p { font-size: 1rem; color: #94a3b8; max-width: 500px; margin: 0 auto 40px; }
+    .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .cta { padding: 14px 28px; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .cta-primary { background: var(--green); color: white; }
+    .cta-primary:hover { background: #16a34a; transform: translateY(-2px); }
+    .cta-secondary { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
+    .cta-secondary:hover { background: rgba(255,255,255,0.2); }
+
+    .features { padding: 60px 24px; max-width: 960px; margin: 0 auto; }
+    .features h2 { text-align: center; font-size: 1.8rem; font-weight: 800; margin-bottom: 40px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .feature-card { background: white; border-radius: 14px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }
+    .feature-icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-desc { font-size: 0.85rem; color: #64748b; line-height: 1.5; }
+
+    .nav-section { padding: 60px 24px; background: white; }
+    .nav-section-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .nav-section h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+    .nav-section p { color: #64748b; margin-bottom: 32px; }
+    .nav-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .nav-card { background: var(--bg); border: 2px solid #e2e8f0; border-radius: 14px; padding: 24px; text-align: center; text-decoration: none; color: var(--dark); transition: all 0.2s; cursor: pointer; }
+    .nav-card:hover { border-color: var(--green); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(34,197,94,0.15); }
+    .nav-card-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .nav-card-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .nav-card-desc { font-size: 0.78rem; color: #64748b; }
+
+    .qr-section { padding: 60px 24px; max-width: 760px; margin: 0 auto; }
+    .qr-section h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+    .qr-section p { color: #64748b; margin-bottom: 24px; }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+    .qr-card { background: white; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.2s; }
+    .qr-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: translateY(-2px); }
+    .qr-card-num { font-size: 1.2rem; font-weight: 800; color: var(--green); }
+    .qr-card-label { font-size: 0.72rem; color: #64748b; margin-top: 4px; }
+    .qr-card canvas { margin: 8px auto; display: block; }
+
+    footer { background: var(--dark); color: #64748b; text-align: center; padding: 24px; font-size: 0.85rem; }
+    footer a { color: var(--green); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo">🥗 Nutra</div>
+  <div class="tagline">QR-Based Smart Restaurant Ordering System</div>
+  <h1>Order Smarter.<br>Eat Healthier.<br>Analyse Deeper.</h1>
+  <p>A complete digital restaurant solution with nutritional transparency, real-time analytics, and gamified membership.</p>
+  <div class="cta-group">
+    <a class="cta cta-primary" href="customer.html">🍽️ View Menu</a>
+    <a class="cta cta-secondary" href="admin.html">🛡️ Admin Panel</a>
+    <a class="cta cta-secondary" href="member_dashboard.html">🌿 Member Portal</a>
+  </div>
+</div>
+
+<section class="features">
+  <h2>System Features</h2>
+  <div class="feature-grid">
+    <div class="feature-card"><div class="feature-icon">📱</div><div class="feature-title">QR-Based Ordering</div><div class="feature-desc">Customers scan a table QR code to access the digital menu and place orders without staff interaction.</div></div>
+    <div class="feature-card"><div class="feature-icon">🥗</div><div class="feature-title">Nutritional Transparency</div><div class="feature-desc">Every item shows calories, protein, carbs, fat, fiber and sugar. AI can auto-fill nutrition data.</div></div>
+    <div class="feature-card"><div class="feature-icon">🔍</div><div class="feature-title">Smart Calorie Search</div><div class="feature-desc">Enter a calorie target and get the closest matching dishes using proximity-based matching.</div></div>
+    <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">Sales Analytics</div><div class="feature-desc">Real-time dashboard with revenue, top-selling items, calorie trends, and category performance.</div></div>
+    <div class="feature-card"><div class="feature-icon">👨‍🍳</div><div class="feature-title">Kitchen View</div><div class="feature-desc">Live kitchen order cards with elapsed timers. Staff can mark orders as preparing, ready, or done.</div></div>
+    <div class="feature-card"><div class="feature-icon">🔥</div><div class="feature-title">Gamified Membership</div><div class="feature-desc">Daily check-in streaks unlock Member (7 days) and Premium (15 days) tiers with exclusive features.</div></div>
+  </div>
+</section>
+
+<section class="nav-section">
+  <div class="nav-section-inner">
+    <h2>Quick Access</h2>
+    <p>Navigate to any part of the system</p>
+    <div class="nav-cards">
+      <a class="nav-card" href="customer.html">
+        <div class="nav-card-icon">🛒</div>
+        <div class="nav-card-title">Customer Menu</div>
+        <div class="nav-card-desc">Browse menu, apply filters, place orders</div>
+      </a>
+      <a class="nav-card" href="admin.html">
+        <div class="nav-card-icon">🛡️</div>
+        <div class="nav-card-title">Admin Panel</div>
+        <div class="nav-card-desc">Manage tables, orders, menu & analytics</div>
+      </a>
+      <a class="nav-card" href="member_dashboard.html">
+        <div class="nav-card-icon">🌿</div>
+        <div class="nav-card-title">Member Portal</div>
+        <div class="nav-card-desc">Check-in streaks, nutrition log, rewards</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="qr-section">
+  <h2>📲 Table QR Codes</h2>
+  <p>Click any table card below to open the customer menu pre-set for that table (simulating a QR scan).</p>
+  <div class="qr-grid" id="qrGrid"></div>
+</section>
+
+<footer>
+  <div>🥗 <strong style="color:white">Nutra</strong> — QR-Based Smart Restaurant Ordering System</div>
+  <div style="margin-top:6px">Built with PHP, MySQL, HTML/CSS/JavaScript | Powered by <a href="#">Claude AI</a></div>
+</footer>
+
+<script>
+// Generate table QR links
+const tables = ['T01','T02','T03','T04','T05','T06','T07','T08'];
+const grid = document.getElementById('qrGrid');
+tables.forEach(t => {
+  const card = document.createElement('div');
+  card.className = 'qr-card';
+  card.onclick = () => window.open(`customer.html?table=${t}`, '_blank');
+  card.innerHTML = `<div class="qr-card-num">${t}</div><div class="qr-card-label">Tap to open</div><div style="font-size:2rem;margin:8px 0">📱</div><div style="font-size:0.7rem;color:#94a3b8">customer.html?table=${t}</div>`;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
